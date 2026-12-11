@@ -12,6 +12,14 @@ function reject(mut){const x=fixture();mut(x);assert.equal(verifyReceipt(x,evide
 test('base58 checked by decoded length, not just pattern',()=>{assert.equal(isBase58(MINT,32),true);assert.equal(isBase58(signature,64),true);assert.equal(isBase58('z'.repeat(44),32),false);assert.equal(isBase58('0'.repeat(44),32),false);});
 test('verify an exact incoming native USDC transfer, not wallet identity',()=>{assert.deepEqual(verifyReceipt(fixture(),evidence),{ok:true,signature,units:'1000000',blockTime:at,slot:100,inbound:1});assert.equal(verifyReceipt(fixture(),{...evidence,recipient:'different'}).ok,false);});
 test('reject failed results and mismatched signatures',()=>{reject(x=>x.meta.err='failed');reject(x=>x.transaction.signatures=['different']);assert.equal(verifyReceipt(null,evidence).ok,false);});
+test('missing finalized result or evidence is unresolved, not a resolved nonmatch',()=>{
+  assert.equal(verifyReceipt(null,evidence).unresolved,true);
+  const x=fixture();x.meta.preTokenBalances=null;
+  assert.equal(verifyReceipt(x,evidence).unresolved,true);
+  x.meta.err='failed';
+  assert.equal(verifyReceipt(x,evidence).unresolved,false);
+  assert.equal(verifyReceipt(fixture(),{...evidence,recipient:'different'}).unresolved,false);
+});
 test('reject wrong mint, decimals, program and changed owner',()=>{reject(x=>x.meta.postTokenBalances[0].mint='notUSDC');reject(x=>x.meta.postTokenBalances[0].uiTokenAmount.decimals=9);reject(x=>x.meta.postTokenBalances[0].programId='notSPL');reject(x=>x.meta.postTokenBalances[0].owner='different');});
 test('reject missing balance data and missing block timestamp',()=>{reject(x=>x.meta.preTokenBalances=null);reject(x=>x.blockTime=null);});
 test('reject unexplained balance increase and empty transfers',()=>{reject(x=>x.meta.postTokenBalances[0].uiTokenAmount.amount='2000000');reject(x=>x.transaction.message.instructions=[]);});

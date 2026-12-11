@@ -8,7 +8,7 @@
 
 1. In **Sample desk**, choose **Matched, below $1**. The invoice and transfer are both 1,000 USDC, so the shortfall is zero. With the deliberately synthetic $0.99 observation, the marked value is $990.
 2. Choose **True token shortfall**. Two separate receipts total 950 USDC; the nominal shortfall is 50 USDC.
-3. **Duplicate in the export** ignores the same receipt twice. **Paid without a market mark** leaves token status intact.
+3. **Duplicate in the export** ignores the same receipt twice. **Paid without a market mark** leaves token status intact. **Verification incomplete** shows the verified amount so far without treating a failed lookup as a short payment.
 4. In **Live verifier**, use the exact recipient USDC SPL token account and up to five finalized transaction signatures, plus the amount due in USDC. Confirm the receipts actually belong to the invoice in your own records; Freightmark does not prove legal invoice attribution.
 
 All Sample desk invoices, receipts and prices are synthetic. In Live verifier, **Use a real public transfer** pre-fills a real 0.000100 USDC on-chain receipt with an illustrative matching expected amount. It is not identified as a freight payment. No real customer records or funds are part of this project. No wallet connect, custody, signature collection, transaction signing, or transmission. No database or server-side history. The verifier does transmit the public transaction signatures and receiving token account to its backend for the lookup. Use public data only; the demo host may retain ordinary access logs.
@@ -21,7 +21,7 @@ Requires Node.js 22 or newer. No runtime dependencies.
     npm test
     npm start
 
-Open http://localhost:3000. Put the free Analyst key in COINGECKO_PRO_API_KEY, or a Demo key in COINGECKO_DEMO_API_KEY. Never expose a key in the frontend or commit the local .env. Keyless access is attempted only through CoinGecko's public base URL and may be rate-limited. Keep the credential server-side if deploying. Existing API failures and missing values are shown as unavailable instead of silently assuming a $1 price.
+Open http://localhost:3000. For hosted or local live use, set either a Pro/Analyst key in `COINGECKO_PRO_API_KEY` or a [free Demo key](https://docs.coingecko.com/docs/setting-up-your-api-key) in `COINGECKO_DEMO_API_KEY`. Demo historical access is limited to the past 365 days. Never expose a key in the frontend or commit the local .env. Keyless access uses CoinGecko's public base URL and may be rate-limited. Missing observations are marked unavailable, never assumed to be $1.
 
 ## How CoinGecko API is used
 

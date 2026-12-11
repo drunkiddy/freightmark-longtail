@@ -18,10 +18,13 @@ export function fmtUSD(um) {
 }
 export function reconcile(expected, transfers) {
   expected=BigInt(expected); if(expected<=0n)throw new Error('Invoice amount must be above zero.');
-  const seen=new Set(), receipts=[]; let received=0n, duplicate=0, priced=0;
+  const seen=new Set(), unchecked=new Set(), receipts=[]; let received=0n, duplicate=0, priced=0;
   let markedMicros=0n;
   for(const tx of transfers){
-    if(!tx?.ok)continue;
+    if(!tx?.ok){
+      if(tx?.unresolved&&tx.signature)unchecked.add(tx.signature);
+      continue;
+    }
     const id=tx.signature;
     if(typeof id!=='string'||id==='')throw new Error('Receipt requires a transaction ID.');
     if(seen.has(id)){duplicate++;continue;}
@@ -32,9 +35,10 @@ export function reconcile(expected, transfers) {
       priced++; markedMicros+=marked(units,tx.mark.priceMicros);
     }
   }
-  const short=expected>received?expected-received:0n;
-  const excess=received>expected?received-expected:0n;
-  return {expected,receipts,received,duplicate,short,excess,markedMicros,priced,
+  const unresolved=[...unchecked].filter(id=>!seen.has(id)).length;
+  const short=unresolved||received===0n?null:expected>received?expected-received:0n;
+  const excess=unresolved?null:received>expected?received-expected:0n;
+  return {expected,receipts,received,duplicate,unresolved,short,excess,markedMicros,priced,
     fullyPriced:priced===receipts.length&&priced>0,
-    status:received===0n?'Unpaid':short>0n?'Short':excess>0n?'Overpaid':'Matched'};
+    status:unresolved?'Verification incomplete':received===0n?'No match':short>0n?'Short':excess>0n?'Overpaid':'Matched'};
 }

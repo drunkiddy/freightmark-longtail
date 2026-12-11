@@ -3,35 +3,46 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 > freightmark-longtail@1.0.0 check
 > node --check public/app.mjs && node --test
 
-✔ precise six decimal USDC math (19.143799ms)
-✔ reject scientific notation, signs, whitespace and over-precision (0.301657ms)
-✔ exact 1,000 USDC match still worth $990 at a $0.99 mark (0.465299ms)
-✔ partial receipts aggregate to a true 50 USDC shortfall (0.130183ms)
-✔ duplicate receipts do not inflate token or marked amount (0.132216ms)
-✔ rejected receipt is skipped even if it includes an amount (0.107339ms)
-✔ missing price leaves token outcome intact and mark partial (0.315177ms)
-✔ overpayments separate excess from shortfall (0.138816ms)
-✔ large values and cents format without floating point (0.14856ms)
-✔ zero expected amount and unidentifiable successful receipt are blocked (0.318421ms)
-✔ base58 checked by decoded length, not just pattern (1.29595ms)
-✔ verify an exact incoming native USDC transfer, not wallet identity (0.953563ms)
-✔ reject failed results and mismatched signatures (0.193136ms)
-✔ reject wrong mint, decimals, program and changed owner (0.240206ms)
-✔ reject missing balance data and missing block timestamp (0.331781ms)
-✔ reject unexplained balance increase and empty transfers (0.181358ms)
-✔ accept inner SPL transfer if exact balance evidence agrees (0.168329ms)
-✔ accept newly created token account with matched transfer (0.150583ms)
-✔ do not count recipient self-transfer or wrong transferChecked mint (0.2766ms)
-✔ choose only the latest valid observation at or before block time (0.375636ms)
-✔ future-only, malformed and over-three-hour old markets are unavailable (0.200367ms)
-✔ getPrice puts Analyst credentials only in CoinGecko auth header (0.619698ms)
-✔ market outages do not invalidate successful Solana payment (0.482335ms)
-✔ invalid inputs never call either provider (0.456897ms)
-ℹ tests 24
+▶ live receipt results maintain the distinction between not checked and unpaid
+  ✔ timeout or RPC outage leaves no nominal shortfall on the screen (1.373365ms)
+  ✔ partial success shows verified tokens but not an amount owed (0.89054ms)
+  ✔ a CoinGecko-only outage still matches finalized USDC (0.27619ms)
+  ✔ a definite nonmatch never says unpaid or shows an owing figure (0.244462ms)
+  ✔ a malformed verification reply is unresolved (0.248638ms)
+✔ live receipt results maintain the distinction between not checked and unpaid (30.023593ms)
+✔ precise six decimal USDC math (19.304498ms)
+✔ reject scientific notation, signs, whitespace and over-precision (0.441864ms)
+✔ exact 1,000 USDC match still worth $990 at a $0.99 mark (0.544847ms)
+✔ partial receipts aggregate to a true 50 USDC shortfall (0.137624ms)
+✔ duplicate receipts do not inflate token or marked amount (0.174869ms)
+✔ rejected receipt is skipped without claiming the invoice is unpaid (0.138885ms)
+✔ complete lookup outage leaves shortfall and excess undetermined (0.131925ms)
+✔ one unresolved signature does not turn a verified partial receipt into a claim (0.213316ms)
+✔ an earlier failed check is resolved by verified evidence of the same signature (0.24266ms)
+✔ missing price leaves token outcome intact and mark partial (0.237902ms)
+✔ overpayments separate excess from shortfall (0.10735ms)
+✔ large values and cents format without floating point (0.157624ms)
+✔ zero expected amount and unidentifiable successful receipt are blocked (0.194809ms)
+✔ base58 checked by decoded length, not just pattern (1.332715ms)
+✔ verify an exact incoming native USDC transfer, not wallet identity (1.098408ms)
+✔ reject failed results and mismatched signatures (0.220998ms)
+✔ missing finalized result or evidence is unresolved, not a resolved nonmatch (0.174548ms)
+✔ reject wrong mint, decimals, program and changed owner (0.381185ms)
+✔ reject missing balance data and missing block timestamp (0.166386ms)
+✔ reject unexplained balance increase and empty transfers (0.164223ms)
+✔ accept inner SPL transfer if exact balance evidence agrees (0.186467ms)
+✔ accept newly created token account with matched transfer (0.244422ms)
+✔ do not count recipient self-transfer or wrong transferChecked mint (0.299234ms)
+✔ choose only the latest valid observation at or before block time (0.272755ms)
+✔ future-only, malformed and over-three-hour old markets are unavailable (0.208318ms)
+✔ getPrice puts Analyst credentials only in CoinGecko auth header (0.749ms)
+✔ market outages do not invalidate successful Solana payment (0.608702ms)
+✔ invalid inputs never call either provider (0.556515ms)
+ℹ tests 34
 ℹ suites 0
-ℹ pass 24
+ℹ pass 34
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 159.532816
+ℹ duration_ms 167.71285
