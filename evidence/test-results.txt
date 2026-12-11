@@ -1,0 +1,37 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> freightmark-longtail@1.0.0 check
+> node --check public/app.mjs && node --test
+
+✔ precise six decimal USDC math (19.143799ms)
+✔ reject scientific notation, signs, whitespace and over-precision (0.301657ms)
+✔ exact 1,000 USDC match still worth $990 at a $0.99 mark (0.465299ms)
+✔ partial receipts aggregate to a true 50 USDC shortfall (0.130183ms)
+✔ duplicate receipts do not inflate token or marked amount (0.132216ms)
+✔ rejected receipt is skipped even if it includes an amount (0.107339ms)
+✔ missing price leaves token outcome intact and mark partial (0.315177ms)
+✔ overpayments separate excess from shortfall (0.138816ms)
+✔ large values and cents format without floating point (0.14856ms)
+✔ zero expected amount and unidentifiable successful receipt are blocked (0.318421ms)
+✔ base58 checked by decoded length, not just pattern (1.29595ms)
+✔ verify an exact incoming native USDC transfer, not wallet identity (0.953563ms)
+✔ reject failed results and mismatched signatures (0.193136ms)
+✔ reject wrong mint, decimals, program and changed owner (0.240206ms)
+✔ reject missing balance data and missing block timestamp (0.331781ms)
+✔ reject unexplained balance increase and empty transfers (0.181358ms)
+✔ accept inner SPL transfer if exact balance evidence agrees (0.168329ms)
+✔ accept newly created token account with matched transfer (0.150583ms)
+✔ do not count recipient self-transfer or wrong transferChecked mint (0.2766ms)
+✔ choose only the latest valid observation at or before block time (0.375636ms)
+✔ future-only, malformed and over-three-hour old markets are unavailable (0.200367ms)
+✔ getPrice puts Analyst credentials only in CoinGecko auth header (0.619698ms)
+✔ market outages do not invalidate successful Solana payment (0.482335ms)
+✔ invalid inputs never call either provider (0.456897ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.532816

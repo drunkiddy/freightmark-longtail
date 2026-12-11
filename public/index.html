@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111712">
+<meta name="description" content="Match freight invoices to public Solana USDC receipts. Keep token shortfalls and currency marks separate.">
+<title>Freightmark | USDC Settlement Desk</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="brand"><img src="/icon.svg" width="34" height="34" alt=""><span>Freightmark<small>SETTLEMENT DESK</small></span></a>
+  <span class="readonly">READ ONLY · NO WALLET</span>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <p class="eyebrow"><span class="accent-line"></span> DISPATCH FINANCE / SOLANA</p>
+  <h1 id="title">Know what <em>settled.</em></h1>
+  <p class="lede">Match freight invoices to USDC receipts. Separate a real payment shortfall from a move in the dollar value of USDC.</p>
+  <a class="jump" href="#workspace">Open settlement desk</a>
+</section>
+<section class="workspace" id="workspace" aria-labelledby="desk-title">
+  <header class="section-head">
+    <div><p class="eyebrow">THE WORKSPACE</p><h2 id="desk-title">Reconcile a settlement</h2></div>
+    <div class="switcher" aria-label="Workspace mode">
+      <button id="demo-mode" type="button" aria-pressed="true">Sample desk</button>
+      <button id="live-mode" type="button" aria-pressed="false">Live verifier</button>
+    </div>
+  </header>
+  <div class="notice" id="mode-note">Illustrative invoices, receipts and prices. No real customer data.</div>
+  <div class="desk-grid">
+    <aside class="panel control" id="sample-controls" aria-labelledby="sample-title">
+      <p class="eyebrow">SAMPLE INVOICES</p>
+      <h3 id="sample-title">Choose a case</h3>
+      <div id="cases" class="cases"></div>
+    </aside>
+    <form class="panel control" id="live-form" aria-labelledby="form-title" hidden>
+      <p class="eyebrow">SOLANA MAINNET</p><h3 id="form-title">Verify public receipts</h3>
+      <button type="button" class="sample-link" id="public-example">Use a real public transfer</button><label for="amount">Invoice amount in USDC</label><input id="amount" name="amount" required placeholder="1000.00" inputmode="decimal" maxlength="19">
+      <label for="recipient">Recipient USDC token account</label><input id="recipient" name="recipient" required placeholder="Token account, not wallet address" spellcheck="false" autocapitalize="none" maxlength="44">
+      <label for="signatures">Transaction signatures <span>Up to 5, one per line</span></label><textarea id="signatures" name="signatures" required placeholder="Paste public signature(s)" rows="4" spellcheck="false" autocapitalize="none" maxlength="450"></textarea>
+      <button type="submit" class="primary" id="verify">Verify &amp; reconcile</button>
+      <p class="help">Use public data only. Confirm the invoice belongs to the receipt. Nothing is signed, sent, or saved by the app.</p>
+    </form>
+    <article class="panel result" aria-labelledby="lane">
+      <div class="result-head">
+        <div><p class="eyebrow" id="invoice-id">Invoice FM-1042</p><h3 id="lane">Omaha to Greensboro</h3></div>
+        <span id="status" class="pill">Matched</span>
+      </div>
+      <div class="metrics">
+        <div><span>Invoice</span><strong id="expected">—</strong><small>USDC expected</small></div>
+        <div><span>Received</span><strong id="received">—</strong><small>USDC verified or simulated</small></div>
+        <div><span>USDC shortfall</span><strong id="shortfall">—</strong><small id="excess">Token amount, not USD value</small></div>
+        <div><span>Value at settlement</span><strong id="mark">—</strong><small id="mark-note">USD mark, not cash proceeds</small></div>
+      </div>
+      <div class="interpret" id="interpretation" aria-live="polite"></div>
+      <div class="receipts"><h4>Receipt audit</h4><p class="muted" id="dup"></p><ul id="receipt-list"></ul></div>
+      <p class="provider" id="attribution">Sample prices are synthetic. Live price data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko</a>.</p>
+      <div class="live-alert" id="live-alert" role="status" hidden></div>
+    </article>
+  </div>
+</section>
+<section class="method" aria-labelledby="method-title">
+  <div><p class="eyebrow">THE METHODOLOGY</p><h2 id="method-title">Two numbers.<br>One decision.</h2></div>
+  <div class="method-content">
+    <div><h3>01 / Count the tokens</h3><p>We check finalized Solana transactions for native USDC and incoming transfers to the exact token account. A pasted signature is only counted once per reconciliation.</p></div>
+    <div><h3>02 / Mark the value</h3><p>We use the most recent earlier CoinGecko USDC/USD observation, never today’s price to value an older transfer. If the nearest observation is missing or more than 3 hours old, we show no dollar mark.</p></div>
+    <div><h3>03 / Keep them separate</h3><p>A 1,000 USDC invoice receiving 1,000 USDC is matched, even when the price mark says $990. A dollar mark is not a settlement instruction or a claim that more tokens are owed.</p></div>
+  </div>
+</section>
+</main>
+<footer><span>Freightmark · Long Tail Analytics</span><span><a href="https://solana.com/developers/docs/rpc/http/gettransaction">Solana</a> / <a href="https://www.coingecko.com/en/api">CoinGecko API</a></span></footer>
+</body>
+</html>

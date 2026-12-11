@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { toUnits,fmtUnits,marked,fmtUSD,reconcile } from '../public/ledger.mjs';
+const pay=(signature,amount,price='1000000')=>({ok:true,signature,units:toUnits(amount).toString(),mark:price?{available:true,priceMicros:price}:{available:false}});
+test('precise six decimal USDC math',()=>{assert.equal(toUnits('1000.000001'),1000000001n);assert.equal(fmtUnits(1000000001n),'1,000.000001');});
+test('reject scientific notation, signs, whitespace and over-precision',()=>{for(const n of ['1e3','-5',' 5','5.1234567','',5])assert.throws(()=>toUnits(n));});
+test('exact 1,000 USDC match still worth $990 at a $0.99 mark',()=>{const x=reconcile(toUnits('1000'),[pay('A','1000','990000')]);assert.equal(x.status,'Matched');assert.equal(x.short,0n);assert.equal(fmtUSD(x.markedMicros),'$990.00');});
+test('partial receipts aggregate to a true 50 USDC shortfall',()=>{const x=reconcile(toUnits('1000'),[pay('A','700','998900'),pay('B','250','1010000')]);assert.equal(x.status,'Short');assert.equal(x.short,toUnits('50'));});
+test('duplicate receipts do not inflate token or marked amount',()=>{const t=pay('A','1250');const x=reconcile(toUnits('1250'),[t,t]);assert.equal(x.duplicate,1);assert.equal(x.received,toUnits('1250'));assert.equal(x.fullyPriced,true);});
+test('rejected receipt is skipped even if it includes an amount',()=>{const x=reconcile(toUnits('30'),[{...pay('A','30'),ok:false}]);assert.equal(x.status,'Unpaid');assert.equal(x.priced,0);});
+test('missing price leaves token outcome intact and mark partial',()=>{const x=reconcile(toUnits('10'),[pay('A','5',null),pay('B','5')]);assert.equal(x.status,'Matched');assert.equal(x.fullyPriced,false);assert.equal(x.priced,1);assert.equal(fmtUSD(x.markedMicros),'$5.00');});
+test('overpayments separate excess from shortfall',()=>{const x=reconcile(toUnits('10'),[pay('A','11')]);assert.equal(x.status,'Overpaid');assert.equal(x.excess,toUnits('1'));assert.equal(x.short,0n);});
+test('large values and cents format without floating point',()=>{assert.equal(marked(toUnits('999999999999.999999'),1000000),999999999999999999n);assert.equal(fmtUSD(-1000001n),'−$1.00');});
+test('zero expected amount and unidentifiable successful receipt are blocked',()=>{assert.throws(()=>reconcile(0n,[]));assert.throws(()=>reconcile(1n,[{ok:true,units:'1'}]));});

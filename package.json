@@ -1,0 +1,1 @@
+{"name":"freightmark-longtail","private":true,"type":"module","version":"1.0.0","engines":{"node":"22.x"},"scripts":{"start":"node server.mjs","test":"node --test","check":"node --check public/app.mjs && node --test"}}
